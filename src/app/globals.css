@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-wide: 90rem; /* 1440px */
+}
+
+:root {
+  --sidebar-width: 256px;
+  --header-height: 64px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-y: scroll;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: #f0f4ff;
+  color: #0f172a;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heart-float {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-32px) scale(0.4); }
+}
+
+@keyframes heart-split-left {
+  0%   { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  100% { opacity: 0; transform: translate(-12px, 14px) rotate(-28deg); }
+}
+
+@keyframes heart-split-right {
+  0%   { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  100% { opacity: 0; transform: translate(12px, 14px) rotate(28deg); }
+}
+
+/* ── Background blob scene ───────────────────────────────────── */
+.blob-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.blob-scene__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  animation: blob-drift var(--blob-dur, 8s) linear infinite alternate;
+}
+.blob-scene__blob--1 {
+  width: 900px;
+  height: 900px;
+  background: radial-gradient(circle, #5ee7df, #3b82f6);
+  top: -300px;
+  left: -200px;
+  --blob-dur: 8s;
+}
+.blob-scene__blob--2 {
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, #b490f5, #ec4899);
+  bottom: -300px;
+  right: -150px;
+  --blob-dur: 6s;
+  animation-delay: -3s;
+}
+.blob-scene__blob--3 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #ffd27f, #f7a8c4);
+  top: 35%;
+  left: 45%;
+  --blob-dur: 10s;
+  animation-delay: -5s;
+}
+@keyframes blob-drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(120px, -80px) scale(1.12); }
+  66%  { transform: translate(-80px, 100px) scale(0.9); }
+  100% { transform: translate(60px, 50px) scale(1.08); }
+}
